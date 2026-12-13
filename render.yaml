@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: pikachu
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: SESSION
+        sync: false
+      - key: MONGO_URL
+        sync: false
+      - key: LOGGER_ID
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: COOKIES
+        sync: false
+      # Leave both empty unless you run api_server.py somewhere.
+      - key: API_URL
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: SESSION_START_DELAY
+        value: "90"
+      - key: VIDEO_PLAY
+        value: "False"

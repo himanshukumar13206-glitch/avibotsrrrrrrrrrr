@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+WORKDIR /app
+RUN apt-get update -y && apt-get install -y --no-install-recommends ffmpeg curl unzip ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh
+RUN pip install --no-cache-dir aiohttp "yt-dlp[default]"
+COPY downloader.py api_server.py ./
+CMD ["python", "api_server.py"]
