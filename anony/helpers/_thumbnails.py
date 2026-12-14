@@ -8,7 +8,7 @@ import aiohttp
 from PIL import (Image, ImageDraw, ImageEnhance,
                  ImageFilter, ImageFont, ImageOps)
 
-from anony import config
+from anony import config, logger
 from anony.helpers import Track
 
 
@@ -60,7 +60,7 @@ class Thumbnail:
             draw = ImageDraw.Draw(image)
             draw.text(
                 xy=(50, 560),
-                text=f"{song.channel_name[:25]} | {song.view_count}",
+                text=f"{(song.channel_name or 'YouTube')[:25]} | {song.view_count or ''}",
                 font=self.font2, fill=self.fill,
             )
             draw.text((50, 600), song.title[:50], font=self.font1, fill=self.fill)
@@ -72,5 +72,7 @@ class Thumbnail:
             try: os.remove(temp)
             except Exception: pass
             return output
-        except Exception:
-            return config.DEFAULT_THUMB
+        except Exception as ex:
+            logger.warning("Could not make the song card for %s: %s", song.id, ex)
+            # Still show the song's own YouTube picture.
+            return song.thumbnail or config.DEFAULT_THUMB
